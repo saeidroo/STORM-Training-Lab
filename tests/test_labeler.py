@@ -8,7 +8,7 @@ def test_profitability_uses_direction_and_cost():
 
 def test_labels_major_move_and_adverse_failure():
     result = label_outcome(horizon="1h", direction="up", net_directional_return_pct=12,
-                           due_ts=100, resolved_ts=101, result="resolved")
+                           round_trip_cost_pct=0.5, due_ts=100, resolved_ts=101, result="resolved")
     assert result["y_profitability"] == 1
     assert result["y_major_move"] == 1
     assert result["adverse_failure"] == 0
@@ -16,7 +16,7 @@ def test_labels_major_move_and_adverse_failure():
 
 def test_adverse_is_fake_even_when_not_major():
     result = label_outcome(horizon="4h", direction="up", net_directional_return_pct=-2,
-                           due_ts=100, resolved_ts=101, result="resolved")
+                           round_trip_cost_pct=0.5, due_ts=100, resolved_ts=101, result="resolved")
     assert result["adverse_failure"] == 1
     assert result["stage3_result"] == "fake"
 
