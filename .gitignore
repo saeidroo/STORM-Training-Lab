@@ -21,12 +21,16 @@ ENV/
 *.sqlite
 *.sqlite3
 *.db
-data/raw/
-data/private/
-data/cache/
+data/raw/*
+!data/raw/README_FA.md
+data/processed/*
+!data/processed/README_FA.md
+data/experience/*
+!data/experience/README_FA.md
 
-# Training outputs and model artifacts (publish only approved packages intentionally)
-artifacts/
+# Training outputs and model artifacts (publish approved packages intentionally)
+artifacts/radar/*
+!artifacts/radar/README_FA.md
 checkpoints/
 models/
 *.pkl
@@ -35,5 +39,6 @@ models/
 *.pt
 *.pth
 
-# Reports generated locally
-reports/generated/
+# Generated reports; commit curated reports only
+reports/generated/*
+!reports/README_FA.md
