@@ -1,0 +1,39 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*token*
+*secret*
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+ENV/
+
+# Local databases and raw market data
+*.sqlite
+*.sqlite3
+*.db
+data/raw/
+data/private/
+data/cache/
+
+# Training outputs and model artifacts (publish only approved packages intentionally)
+artifacts/
+checkpoints/
+models/
+*.pkl
+*.joblib
+*.onnx
+*.pt
+*.pth
+
+# Reports generated locally
+reports/generated/
