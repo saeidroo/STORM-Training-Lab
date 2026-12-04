@@ -4,39 +4,91 @@ project:
   genesis_enabled: false
   main_application_mutation: false
   live_orders_enabled: false
+  model_mode: shadow_rank_only
+
+paths:
+  raw_data: data/raw
+  processed_data: data/processed
+  experience_copy: data/experience
+  reports: reports
+  artifacts: artifacts/radar
 
 data:
   timezone: UTC
-  feature_cutoff: observation_timestamp
+  feature_cutoff: observed_ts
   future_data_for_features: false
   preserve_source_provenance: true
-  raw_data_directory: data/raw
-  processed_data_directory: data/processed
+  require_source_timestamp: true
+  require_received_timestamp: true
+  synthetic_data_allowed: false
+  separate_market_types: [spot, perpetual, inverse]
+  experience_database: storm_learning.sqlite3
+  read_only_source_database: true
+
+features:
+  cross_symbol_training: true
+  missing_values: preserve_as_missing
+  require_point_in_time_availability: true
+  fit_transforms_on_train_only: true
 
 labels:
+  horizons: [1h, 4h, 24h, 3d, 7d]
   profitability:
     enabled: true
+    target: net_directional_return
     include_fees: true
     include_spread: true
     include_slippage: true
+    flat_label: 0
+    ambiguous_label: null
   major_move:
     enabled: true
-    thresholds:
-      1h: 0.10
-      4h: 0.15
-      24h: 0.25
-      3d: 0.40
-      7d: 0.60
-    adverse_move_reference: 0.02
+    thresholds_pct:
+      1h: 10.0
+      4h: 15.0
+      24h: 25.0
+      3d: 40.0
+      7d: 60.0
+    adverse_move_reference_pct: 2.0
     ambiguous_intrabar_touch: exclude_from_binary_labels
+  retain_mfe_mae: true
+
+training:
+  trainer_type: cross_symbol_profit_focus
+  random_seed: 42
+  chronological_order_required: true
+  shuffle: false
+  minimum_rows: 500
+  minimum_holdout_rows: 100
+  minimum_class_rows: 25
+  baseline_required: true
 
 validation:
   temporal_split_required: true
+  expanding_walk_forward_required: true
+  purge_by_label_end_ts: true
+  embargo_at_least_label_horizon: true
   out_of_sample_required: true
   unseen_symbols_test_required: true
   market_regime_test_required: true
   compare_after_costs: true
+  metrics:
+    - expectancy
+    - profit_factor
+    - precision
+    - recall
+    - drawdown
+    - calibration
+    - coverage
   accuracy_alone_is_sufficient: false
+
+shared_learning_reference:
+  mature_success_minimum: 30
+  mature_failure_minimum: 30
+  distinct_symbols_minimum: 3
+  feature_coverage_minimum: 0.60
+  profit_focus_adjustment_cap_points: 1.5
+  note: "Existing Stage3 shared-learning gate; not the independent Lab model approval gate."
 
 release:
   require_validation_report: true
@@ -44,5 +96,9 @@ release:
   require_data_manifest: true
   require_checksum_manifest: true
   require_approval_gate: true
+  auto_promotion: false
+  affects_radar_membership: false
+  affects_base_radar_score: false
+  affects_order_execution: false
   backup_before_install: true
   rollback_supported: true
