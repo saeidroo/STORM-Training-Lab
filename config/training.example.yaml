@@ -1,0 +1,48 @@
+project:
+  name: STORM Training Lab
+  scope: storm_radar_only
+  genesis_enabled: false
+  main_application_mutation: false
+  live_orders_enabled: false
+
+data:
+  timezone: UTC
+  feature_cutoff: observation_timestamp
+  future_data_for_features: false
+  preserve_source_provenance: true
+  raw_data_directory: data/raw
+  processed_data_directory: data/processed
+
+labels:
+  profitability:
+    enabled: true
+    include_fees: true
+    include_spread: true
+    include_slippage: true
+  major_move:
+    enabled: true
+    thresholds:
+      1h: 0.10
+      4h: 0.15
+      24h: 0.25
+      3d: 0.40
+      7d: 0.60
+    adverse_move_reference: 0.02
+    ambiguous_intrabar_touch: exclude_from_binary_labels
+
+validation:
+  temporal_split_required: true
+  out_of_sample_required: true
+  unseen_symbols_test_required: true
+  market_regime_test_required: true
+  compare_after_costs: true
+  accuracy_alone_is_sufficient: false
+
+release:
+  require_validation_report: true
+  require_feature_schema: true
+  require_data_manifest: true
+  require_checksum_manifest: true
+  require_approval_gate: true
+  backup_before_install: true
+  rollback_supported: true
