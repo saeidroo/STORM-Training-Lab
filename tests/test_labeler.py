@@ -38,3 +38,10 @@ def test_invalid_direction_cost_and_resolve_time_are_rejected():
                              round_trip_cost_pct=-1, due_ts=1, resolved_ts=2)["trainable"]
     assert not label_outcome(horizon="1h", direction="up", net_directional_return_pct=1,
                              due_ts=2, resolved_ts=1)["trainable"]
+
+
+def test_missing_cost_is_rejected_even_if_net_is_stored():
+    result = label_outcome(horizon="1h", direction="up", net_directional_return_pct=3,
+                           round_trip_cost_pct=None, due_ts=1, resolved_ts=2, result="resolved")
+    assert result["trainable"] is False
+    assert result["reason"] == "invalid_or_missing_cost"
