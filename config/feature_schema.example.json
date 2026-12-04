@@ -1,0 +1,34 @@
+{
+  "schema_version": "radar-pit-v1",
+  "scope": "storm_radar_only",
+  "snapshot_key": "snapshot_id",
+  "time_fields": {
+    "observed_ts": "UTC Unix timestamp when Radar observed the opportunity",
+    "source_ts": "UTC timestamp assigned by the original data source",
+    "received_ts": "UTC timestamp when the Lab/source collector received the data",
+    "label_end_ts": "UTC timestamp of the last future observation used to resolve the label"
+  },
+  "identity_fields": [
+    "symbol",
+    "venue",
+    "market_type",
+    "quote",
+    "timeframe"
+  ],
+  "feature_groups": {
+    "price_structure": [],
+    "trend_volatility": [],
+    "volume_momentum": [],
+    "directional_flow": [],
+    "liquidity_orderbook": [],
+    "market_alignment": [],
+    "btc_market_regime": [],
+    "execution_costs": []
+  },
+  "feature_rule": "Every populated feature must be available no later than observed_ts; missing values remain missing.",
+  "label_groups": {
+    "profitability": ["net_directional_return_pct", "profitability_label"],
+    "major_move": ["horizon", "major_move_label"],
+    "path_quality": ["mfe_pct", "mae_pct", "target_touched", "adverse_touched", "ambiguous_intrabar"]
+  }
+}
