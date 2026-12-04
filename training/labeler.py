@@ -63,10 +63,12 @@ def label_outcome(
         reason = "resolved_before_due"
     elif resolved is None:
         reason = "unresolved_outcome"
+    elif cost is None or cost < 0:
+        reason = "invalid_or_missing_cost"
     elif net is None:
         net = directional_net_return(raw, side, cost)
         if net is None:
-            reason = "invalid_or_missing_return_cost"
+            reason = "invalid_or_missing_return"
 
     if reason:
         return {"trainable": False, "reason": reason, "net_return_pct": net,
