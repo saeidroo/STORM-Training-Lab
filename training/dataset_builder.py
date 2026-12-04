@@ -48,10 +48,15 @@ def _safe_features(snapshot: dict, sighting: dict) -> dict:
         "market_regime": sighting.get("market_regime"),
         "snapshot_features": captured,
     }
+    def forbidden_key(key: Any) -> bool:
+        name = str(key).lower()
+        return (name in FORBIDDEN_FEATURE_KEYS
+                or any(token in name for token in ("return", "mfe", "mae", "outcome", "label", "resolved", "due_ts")))
+
     def clean(value):
         if isinstance(value, dict):
             return {str(k): clean(v) for k, v in value.items()
-                    if str(k).lower() not in FORBIDDEN_FEATURE_KEYS}
+                    if not forbidden_key(k)}
         if isinstance(value, list):
             return [clean(v) for v in value]
         return value
