@@ -1,9 +1,9 @@
 name: Radar Training Lab CI
 on:
   push:
-    branches: [main]
+    branches: [main, radar-fast-execution]
   pull_request:
-    branches: [main]
+    branches: [main, radar-fast-execution]
 jobs:
   tests:
     runs-on: ubuntu-latest
